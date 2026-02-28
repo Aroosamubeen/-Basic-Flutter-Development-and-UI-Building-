@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:taskapp/todo.dart';
 
 class CounterApp extends StatefulWidget {
   const CounterApp({super.key});
@@ -93,6 +94,30 @@ class _CounterAppState extends State<CounterApp> {
                             child: Text('Increase'),
                           ),
                         ],
+                      ),
+                      SizedBox(height: 50,),
+                      TextButton(
+                        onPressed: (){
+                          Navigator.of(context).push(MaterialPageRoute(
+                              builder: (BuildContext context) =>
+                                  Listapp()));
+                        },
+                        child: Container(
+                            height: 50,
+                            width: 150,
+                            decoration: BoxDecoration(
+                                color: Colors.orange,
+                                borderRadius: BorderRadius.only(
+                                    topLeft: Radius.circular(30),
+                                    bottomRight: Radius.circular(30),
+                                    topRight: Radius.circular(30),
+                                    bottomLeft: Radius.circular(30))),
+                            child: Center(
+                              child: Text(
+                                'Todo Listapp',
+                                style: TextStyle(color: Colors.white, fontSize: 20),
+                              ),
+                            )),
                       ),
                     ],
                   ),
